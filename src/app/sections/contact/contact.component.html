@@ -1,0 +1,57 @@
+<section id="contact" class="contact section">
+    <div class="container">
+      <h2 class="section-title">
+        Let's Work Together
+        <span class="underline"></span>
+      </h2>
+      <p class="section-subtitle">
+        I'm always interested in discussing new opportunities, innovative projects, and challenging
+        problems to solve. Let's connect!
+      </p>
+  
+      <div class="grid">
+        <!-- LEFT: contact list -->
+        <div class="left">
+          <a
+            class="row"
+            *ngFor="let it of items"
+            [href]="it.href || '#'"
+            target="{{ it.href?.startsWith('http') ? '_blank' : null }}"
+            rel="{{ it.href?.startsWith('http') ? 'noopener' : null }}"
+          >
+            <span class="ico">
+              <i class="bi" [ngClass]="it.icon"></i>
+            </span>
+            <span class="txt">
+              <span class="lbl">{{ it.label }}</span>
+              <span class="val">{{ it.display || it.value }}</span>
+            </span>
+          </a>
+        </div>
+  
+        <!-- RIGHT: CTA card -->
+        <aside class="cta">
+          <h3 class="cta__title">Ready to Connect?</h3>
+          <p class="cta__sub">
+            Whether you have a project in mind, want to discuss opportunities, or just want to chat
+            about technology, I'd love to hear from you.
+          </p>
+  
+          <a class="cta__button" [href]="mailTo">
+            <i class="bi bi-envelope"></i>
+            <span>Send Email</span>
+          </a>
+  
+          <!-- optional 2nd input-style row to match the stacked look -->
+          <div class="cta__ghost" aria-hidden="true"></div>
+        </aside>
+      </div>
+  
+      <hr class="divider" />
+  
+      <p class="footnote">
+        © {{ currentYear }} Vishal Kumar Gupta. Built with passion and attention to detail.
+      </p>
+    </div>
+  </section>
+  

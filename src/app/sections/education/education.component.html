@@ -1,0 +1,56 @@
+<section id="education" class="eduCerts section">
+    <div class="container">
+      <h2 class="section-title">
+        Education &amp; Certifications
+        <span class="underline"></span>
+      </h2>
+  
+      <div class="grid">
+        <!-- LEFT: Education -->
+        <article class="edu-card">
+          <h3 class="degree">{{ degree }}</h3>
+  
+          <p class="inst">
+            <i class="bi bi-geo-alt"></i>
+            <a [href]="instituteUrl" target="_blank" rel="noopener">{{ institute }}</a>
+          </p>
+  
+          <p class="period">{{ period }}</p>
+  
+          <p><strong>Major:</strong> {{ major }}</p>
+          <p><strong>Minor:</strong> {{ minor }}</p>
+          <p><strong>CGPA:</strong> {{ cgpa }}</p>
+  
+          <div class="chips-wrap">
+            <p class="chips-title">Relevant Courses (IITG Affiliated):</p>
+            <div class="chips">
+              <span class="chip" *ngFor="let c of relevantCourses">{{ c }}</span>
+            </div>
+          </div>
+        </article>
+  
+        <!-- RIGHT: Certifications (scrollable) -->
+        <aside class="certs">
+          <h3 class="side-title">Certifications</h3>
+  
+          <div class="certs-scroll" role="list">
+            <a
+              *ngFor="let cert of certs"
+              class="cert"
+              role="listitem"
+              [href]="cert.url"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="cert__text">
+                <div class="cert__title">{{ cert.title }}</div>
+                <div class="cert__sub">{{ cert.provider }}</div>
+              </div>
+              <i class="bi bi-box-arrow-up-right"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  

@@ -1,0 +1,105 @@
+.skills {
+    padding: 80px 0;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    color: #0f172a;
+    margin: 0;
+  }
+  .section-title .underline {
+    display: block;
+    width: 72px;
+    height: 3px;
+    background: #3b82f6;
+    margin: 10px auto 0;
+    border-radius: 999px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: #475569;
+    max-width: 70ch;
+    margin: 10px auto 40px;
+  }
+  
+  /* grid of cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 1100px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 740px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+  
+  /* card base */
+  .skill-card {
+    position: relative;
+    background: #f8fafc;
+    border: 1px solid #e9eff6;
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+  }
+  
+  /* pastel backgrounds (match screenshot vibe) */
+  .skill-card.blue   { background: linear-gradient(180deg, #eef5ff, #f8fbff); }
+  .skill-card.green  { background: linear-gradient(180deg, #effcf4, #f8fffb); }
+  .skill-card.purple { background: linear-gradient(180deg, #f7efff, #fcf9ff); }
+  .skill-card.orange { background: linear-gradient(180deg, #fff3e9, #fff9f3); }
+  .skill-card.red    { background: linear-gradient(180deg, #fff0f0, #fff9f9); }
+  .skill-card.teal   { background: linear-gradient(180deg, #eafcff, #f7feff); }
+  
+  /* round badge on top */
+  .badge {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    font-weight: 800;
+    color: #fff;
+    margin: 2px auto 14px;
+    box-shadow: 0 10px 22px rgba(2, 6, 23, 0.08);
+  }
+  .skill-card.blue   .badge { background: #3b82f6; }
+  .skill-card.green  .badge { background: #16a34a; }
+  .skill-card.purple .badge { background: #9333ea; }
+  .skill-card.orange .badge { background: #ea580c; }
+  .skill-card.red    .badge { background: #ef4444; }
+  .skill-card.teal   .badge { background: #0ea5a4; }
+  
+  .card-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin: 0 0 16px 0;
+  }
+  
+  /* pill list inside the card */
+  .pill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .pill {
+    background: #ffffff;
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    color: #1f2a37;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+  }
+  

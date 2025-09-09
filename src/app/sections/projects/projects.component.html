@@ -1,0 +1,65 @@
+<section id="projects" class="projects section">
+    <div class="container">
+      <h2 class="section-title">
+        {{ sectionTitle }}
+        <span class="underline"></span>
+      </h2>
+  
+      <div class="grid">
+        <article class="card" *ngFor="let p of projects">
+          <header class="card__head">
+            <h3 class="card__title">{{ p.title }}</h3>
+            <span
+              *ngIf="p.badgeText"
+              class="badge"
+              [ngClass]="p.badgeTone || 'blue'"
+              >{{ p.badgeText }}</span
+            >
+          </header>
+  
+          <p class="card__desc">{{ p.desc }}</p>
+  
+          <ul class="chips">
+            <li *ngFor="let t of p.tags">{{ t }}</li>
+          </ul>
+  
+          <div class="actions">
+            <a
+              *ngIf="p.links?.youtube"
+              class="btn-lite"
+              [href]="p.links?.youtube"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-youtube"></i> YouTube Demo
+            </a>
+  
+            <a
+              *ngIf="p.links?.demo"
+              class="btn-lite"
+              [href]="p.links?.demo"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-box-arrow-up-right"></i> Demo
+            </a>
+  
+            <a
+              *ngIf="p.links?.code"
+              class="btn-lite"
+              [href]="p.links?.code"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="bi bi-github"></i> Code
+            </a>
+  
+            <span *ngIf="p.links?.oracle" class="btn-lite disabled" aria-disabled="true">
+              <i class="bi bi-award"></i> Oracle Project
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  

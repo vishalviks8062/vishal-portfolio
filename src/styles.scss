@@ -1,1 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+/* GLOBAL layout helpers (apply to every section) */
+:root { --container-max: 1120px; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.section {
+  padding: 72px 0;   /* vertical rhythm for every section */
+}
+
+/* optional: make headings and body look crisp */
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: #0f172a;
+  background: #fff;
+  line-height: 1.6;
+}

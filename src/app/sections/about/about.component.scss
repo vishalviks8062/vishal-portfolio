@@ -1,0 +1,122 @@
+.about__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    position: relative;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+  .section-title .underline {
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #3b82f6;
+    margin: 8px auto 0;
+    border-radius: 999px;
+  }
+  
+  /* Grid layout */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  
+  @media (max-width: 992px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* Bio */
+  .about__bio p {
+    margin-bottom: 18px;
+    color: #334155;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  
+//   .socials {
+//     display: flex;
+//     gap: 14px;
+//     flex-wrap: wrap;
+//   }
+  
+  /* Stats */
+  .about__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .stat {
+    background: #f8fafc;
+    padding: 28px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+  }
+  
+  .stat h3 {
+    font-size: 1.75rem;
+    margin: 0 0 6px 0;
+  }
+  
+  .stat p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #475569;
+  }
+  
+  /* Colors */
+  .stat.blue h3 {
+    color: #3b82f6;
+  }
+  .stat.green h3 {
+    color: #16a34a;
+  }
+  .stat.purple h3 {
+    color: #9333ea;
+  }
+  .stat.orange h3 {
+    color: #ea580c;
+  }
+  
+.socials {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  
+  .social {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    color: #111827;
+    text-decoration: none;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+  }
+  .social:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    border-color: #d7dbe3;
+  }
+  .social i {
+    font-size: 20px;
+    line-height: 1;
+  }

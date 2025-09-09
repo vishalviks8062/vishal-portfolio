@@ -1,0 +1,73 @@
+.achievements { padding: 64px 0; }
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  color: #0f172a;
+  margin: 0;
+}
+.section-title .underline {
+  display: block;
+  width: 72px;
+  height: 3px;
+  background: #3b82f6;
+  margin: 10px auto 28px;
+  border-radius: 999px;
+}
+
+/* grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .grid { grid-template-columns: 1fr; } }
+
+/* card */
+.card {
+  background: #fff;
+  border: 1px solid #e9eff6;
+  border-radius: 18px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* soft pastel backgrounds per tone */
+.card.amber  { background: linear-gradient(180deg, #fff9eb, #fffdfa); }
+.card.green  { background: linear-gradient(180deg, #f1fcf4, #fbfffd); }
+.card.blue   { background: linear-gradient(180deg, #eef5ff, #fbfdff); }
+.card.purple { background: linear-gradient(180deg, #f6efff, #fdfbff); }
+.card.teal   { background: linear-gradient(180deg, #eafbff, #f7feff); }
+
+/* icon */
+.icon {
+  width: 46px; height: 46px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  display: grid; place-items: center;
+  font-size: 22px;
+  color: #111827;
+  background: #fff;
+  border: 1px solid #edf1f6;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+}
+/* tint the icon ring by tone */
+.card.amber  .icon { color: #d97706; }
+.card.green  .icon { color: #16a34a; }
+.card.blue   .icon { color: #2563eb; }
+.card.purple .icon { color: #7c3aed; }
+.card.teal   .icon { color: #0ea5a4; }
+
+.title {
+  margin: 6px 0 6px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.subtitle {
+  margin: 0;
+  color: #475569;
+  font-weight: 600;
+}
