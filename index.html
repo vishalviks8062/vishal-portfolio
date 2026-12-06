@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=202612062030" />
+  <link rel="stylesheet" href="styles.css?v=202612062037" />
 </head>
 <body>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -45,7 +45,7 @@
             <span class="line"><span class="word grad">Gupta</span></span>
           </h1>
           <p class="hero__role mono">I build <span class="typed" id="typed">AI agents</span><span class="caret">▍</span></p>
-          <p class="hero__lead">3+ years shipping AI-driven cloud systems: LLM agents that call real tools, MCP servers, and high-volume microservices across <strong>Microsoft Azure</strong> and <strong>Oracle Cloud</strong>.</p>
+          <p class="hero__lead">3+ years building backend and AI systems: an event-driven service handling 1.5B+ notifications a day, LLM agents that call real tools, and MCP servers, across <strong>Microsoft Azure</strong> and <strong>Oracle Cloud</strong>.</p>
           <div class="hero__cta">
             <a class="btn btn--primary magnetic" href="#contact">Let's talk <span aria-hidden="true">→</span></a>
             <a class="btn btn--ghost magnetic" href="assets/Vishal-Gupta-Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↓</span></a>
@@ -83,7 +83,7 @@
         <h2 class="title reveal">Engineer for the layer where <span class="grad">models meet real systems</span>.</h2>
         <div class="about">
           <div class="about__text reveal">
-            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure Business Continuity and resiliency. I build backend services (event-driven pipelines, concurrent caches, shared domain models) and the AI on top of them: agents that reason over live telemetry and MCP servers that let LLMs write validation tests.</p>
+            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure Business Continuity and resiliency. I build backend services, including an event-driven platform that processes 1.5 to 2 billion notifications a day across four regions, and the AI on top of them: agents that reason over live telemetry and MCP servers that let LLMs write validation tests.</p>
             <p>Before that I spent three years at <strong>Oracle</strong>, where I led <strong>Autonomous Database Select AI</strong>: plain-language questions in, correct SQL out, at 200K+ queries a day.</p>
             <p>I like the unglamorous parts: deterministic tools under the LLM, honest tests, and systems code (threads, sockets, shared memory, RPC) that behaves under load. I studied Electronics &amp; Communication with a Computer Science minor at <strong>IIT Guwahati</strong>.</p>
           </div>
@@ -91,7 +91,7 @@
             <div class="stat reveal"><span class="stat__num" data-count="3" data-suffix="+">0</span><span class="stat__lbl">years building production systems</span></div>
             <div class="stat reveal"><span class="stat__num" data-count="200" data-suffix="K+">0</span><span class="stat__lbl">daily queries served by Select AI</span></div>
             <div class="stat reveal"><span class="stat__num" data-count="1.1" data-prefix="$" data-suffix="B" data-decimals="1">0</span><span class="stat__lbl">quarterly ADB-S revenue contributed to</span></div>
-            <div class="stat reveal"><span class="stat__num" data-count="1000" data-suffix="+">0</span><span class="stat__lbl">coding problems solved</span></div>
+            <div class="stat reveal"><span class="stat__num" data-count="1.5" data-suffix="B+" data-decimals="1">0</span><span class="stat__lbl">notifications processed a day by my current service</span></div>
           </div>
         </div>
       </div>
@@ -113,6 +113,20 @@
                 </div>
                 <span class="job__when mono">12/2025 — now</span>
               </div>
+              <div class="job__highlight job__highlight--backend">
+                <span class="tag mono">Backend · Current service</span>
+                <h4>Resiliency notification platform · 1.5–2B notifications / day</h4>
+                <div class="flow mono" aria-label="Notification flow">
+                  <span>Resource providers</span><i>→</i><span>Resource notifications</span><i>→</i><span>Data platform</span><i>→</i><span>Event Hubs</span><i>→</i><span>Manifest router</span><i>→</i><span class="flow__out">UPI per resource</span>
+                </div>
+                <ul>
+                  <li>Work on the backend service that processes <b>1.5 to 2 billion notifications a day across 4 Azure regions</b> and gives customers one <b>unified view of regional and zonal resiliency</b> for every resource they own.</li>
+                  <li>Azure resource providers publish change notifications to a shared feed. We consume them through an internal data platform, with <b>scheduled Event Hubs</b> moving events into the service, and every region paired with a <b>backup region</b> for failover.</li>
+                  <li><b>Manifest-driven, stateless processing:</b> each notification is validated, routed to the right handler by its manifest and normalized, so new resource types (for example virtual machines) are onboarded through configuration instead of central code.</li>
+                  <li>The output is the <b>Unified Protected Item (UPI)</b>: one record per resource per protection service, such as Azure Backup, Azure Site Recovery or a provider's own protection. Led the design that keeps zonal state per goal and protected item, since one VM can sit in several service groups.</li>
+                  <li>Built concurrency control for a <b>high-hit LRU cache</b> (hash map plus linked list) that cuts repeat calls to a downstream microservice. Measured it at scale, found that hits dominate and still update recency, and replaced double-checked locking with a single lock.</li>
+                </ul>
+              </div>
               <div class="job__highlight">
                 <span class="tag mono">Agentic AI · Hackathon 09/2026</span>
                 <h4>Zonal Resiliency Cost Advisory</h4>
@@ -123,22 +137,13 @@
                   <li>Built the pricing and usage clients behind the tools: Retail Prices with filtering, pagination, response caching and bounded retries, and Azure Monitor with OBO tokens. Traced a silent "no data" fallback to an unescaped <code>+</code> in the timespan query and fixed it.</li>
                 </ul>
               </div>
-              <div class="job__highlight job__highlight--backend">
-                <span class="tag mono">Backend · Azure Business Continuity</span>
-                <h4>Distributed resiliency backend services</h4>
-                <ul>
-                  <li><b>Concurrent LRU cache</b> (hash map plus linked list) in a high-volume, event-driven service, cutting repeat calls to a downstream microservice. Instrumented it in a scale environment, found that hits dominate and still update recency, and replaced double-checked locking with a single lock: simpler and correct on the hottest path.</li>
-                  <li><b>Zone-resiliency detection</b> that classifies zone-pinned VMs with ZRS disks as zonally resilient. Led the design that keeps this state per goal and protected item in the Unified Protected Item model, since one VM can sit in several service groups.</li>
-                  <li><b>Manifest-driven ingestion pipeline:</b> notifications are validated, routed to the right handler and mapped into a unified model, so partner teams onboard new data sources and resource types through configuration instead of central code.</li>
-                  <li>Shipped features across repositories, shared packages and release trains through integration and canary, with Kusto checks and BVTs prepared before each deployment.</li>
-                </ul>
-              </div>
               <ul class="job__list">
                 <li>Building an <b>AI-powered Root Cause Analysis platform</b>: a shared backend that runs real Kusto diagnostics through parallel sub-agents with identity-aware tool execution and MCP, served over CLI, web and terminal streaming, with config-driven service onboarding and OpenTelemetry tracing of tools, tokens and cost.</li>
                 <li>Built a <b>Model Context Protocol (MCP) server</b> with repo-scoped skill definitions that lets LLMs generate Basic Validation Tests and validation pipelines.</li>
-                <li>Developed <b>high-availability detection</b> for VMs, VMSS and multi-zone systems using Kusto and Azure Resource Graph queries.</li>
+                <li>Developed <b>zone-resiliency and high-availability detection</b> for VMs (including zone-pinned VMs with ZRS disks), VMSS and multi-zone systems using Kusto and Azure Resource Graph queries.</li>
+                <li>Shipped features across repositories, shared packages and release trains through integration and canary, with Kusto checks and BVTs prepared before each deployment.</li>
               </ul>
-              <div class="job__tags mono"><span>Backend services</span><span>Concurrency</span><span>Event-driven</span><span>Kusto / ADX</span><span>ARG</span><span>Service Fabric</span><span>OpenTelemetry</span><span>MCP</span><span>A2A</span></div>
+              <div class="job__tags mono"><span>Backend services</span><span>Event Hubs</span><span>Event-driven</span><span>Multi-region</span><span>Concurrency</span><span>Kusto / ADX</span><span>ARG</span><span>Service Fabric</span><span>OpenTelemetry</span><span>MCP</span><span>A2A</span></div>
             </div>
           </li>
 
@@ -380,6 +385,6 @@
   </footer>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=202612062030" defer></script>
+  <script src="app.js?v=202612062037" defer></script>
 </body>
 </html>
