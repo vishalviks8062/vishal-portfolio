@@ -122,7 +122,17 @@
                 <ul>
                   <li>Built a cost advisory feature for the Resiliency Hub AI agent that estimates what it costs to make Azure resources, apps and Service Groups zone resilient, and flags upgrades that cost nothing extra.</li>
                   <li>Exposed deterministic cost tools to the LLM via function calling (Azure Resource Graph, Retail Prices API, Azure Monitor with OBO auth), so prices and math come from code, not the model.</li>
-                  <li>Fixed an Azure Monitor query bug that hid usage data, corrected dispatcher-agent intent routing, and validated end to end on local Service Fabric and the portal over A2A with unit and contract tests.</li>
+                  <li>Fixed dispatcher-agent intent routing so application cost questions reach the resiliency agent instead of usage-plan billing, and validated the full flow in the portal over A2A.</li>
+                </ul>
+              </div>
+              <div class="job__highlight job__highlight--backend">
+                <span class="tag mono">Backend · Azure services</span>
+                <h4>Pricing, usage and data services behind the agent</h4>
+                <ul>
+                  <li>Built the Azure Retail Prices client with product and meter filtering, pagination, <b>response caching</b> and bounded retries, plus an Azure Monitor metrics client using OBO tokens.</li>
+                  <li>Designed typed models for estimates, cost deltas and calculation steps, so every result carries its sources, assumptions and exclusions.</li>
+                  <li>Traced a silent "no usage data" fallback to an unescaped <code>+</code> in the Monitor timespan query, fixed the encoding, and added request-level regression tests.</li>
+                  <li>Added an Azure Resource Graph fallback for Service Group membership, and ran the service on a local Service Fabric cluster with scripted rebuild and redeploy.</li>
                 </ul>
               </div>
               <ul class="job__list">
@@ -220,7 +230,6 @@
           <button class="filter is-on" data-f="all" role="tab" aria-selected="true">All</button>
           <button class="filter" data-f="ai" role="tab" aria-selected="false">AI</button>
           <button class="filter" data-f="systems" role="tab" aria-selected="false">Systems</button>
-          <button class="filter" data-f="cloud" role="tab" aria-selected="false">Cloud</button>
           <button class="filter" data-f="web" role="tab" aria-selected="false">Full-stack</button>
         </div>
         <div class="grid" id="projectGrid">
@@ -259,26 +268,12 @@
             <div class="card__tags mono"><span>C</span><span>POSIX IPC</span><span>libcurl</span><span>Semaphores</span></div>
             <div class="card__links"><span class="lnk off">Code on request</span></div>
           </article>
-          <article class="card reveal" data-cat="cloud">
-            <div class="card__top"><span class="badge b-cyan">Kubernetes</span><span class="card__yr mono">2026</span></div>
-            <h3>TaskTracker on AKS</h3>
-            <p>Multi-user task board run end to end on Azure Kubernetes Service: real auth, HTTPS ingress, autoscaling and a full CI/CD pipeline.</p>
-            <div class="card__tags mono"><span>Java</span><span>AKS</span><span>CI/CD</span><span>Ingress</span></div>
-            <div class="card__links"><a class="lnk" href="https://github.com/vishalviks8062/TaskTracker-Kubernetes-CI-CD" target="_blank" rel="noopener">Code ↗</a></div>
-          </article>
           <article class="card reveal" data-cat="web cloud">
             <div class="card__top"><span class="badge b-green">Microservices</span><span class="card__yr mono">2024</span></div>
             <h3>E-Commerce Microservices Platform</h3>
             <p>Flask microservices with an Angular front end behind an NGINX gateway, JWT auth, and async messaging over RabbitMQ, all in Docker.</p>
             <div class="card__tags mono"><span>Flask</span><span>Angular</span><span>RabbitMQ</span><span>Docker</span></div>
             <div class="card__links"><a class="lnk" href="https://github.com/vishalviks8062/ecommerce-microservices-app" target="_blank" rel="noopener">Code ↗</a></div>
-          </article>
-          <article class="card reveal" data-cat="systems">
-            <div class="card__top"><span class="badge b-green">Design</span><span class="card__yr mono">2026</span></div>
-            <h3>Smart Vending Machine (LLD)</h3>
-            <p>Java 21 low-level design where every requirement is met by a pattern: state machine, payment strategies, discount rules, change-making and refunds.</p>
-            <div class="card__tags mono"><span>Java 21</span><span>OOP</span><span>Design patterns</span></div>
-            <div class="card__links"><a class="lnk" href="https://github.com/vishalviks8062/Vending-Machine" target="_blank" rel="noopener">Code ↗</a></div>
           </article>
           <article class="card reveal" data-cat="ai web">
             <div class="card__top"><span class="badge b-amber">ML</span><span class="card__yr mono">2021</span></div>
