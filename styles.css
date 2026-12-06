@@ -391,8 +391,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
   .nav__links { order: 4; margin-left: 0; }
 }
 
-/* photo in light theme: pastel duotone, indigo ink instead of black */
-:root[data-theme="light"] .photo { background: #eef2ff; }
-:root[data-theme="light"] .photo__shade { background: #3b2f8f; mix-blend-mode: screen; }
-:root[data-theme="light"] .photo::after { background: linear-gradient(160deg, #a5f3fc 0%, #c4b5fd 55%, #fbcfe8 100%); }
-:root[data-theme="light"] .photo__scan { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .35), transparent); }
+/* photo in light theme: crisp stencil on a faint brand-tinted paper */
+:root[data-theme="light"] .photo { background: #fff; }
+:root[data-theme="light"] .photo::after { background: linear-gradient(160deg, #e0f7fb 0%, #efeafe 55%, #fdeef6 100%); }
+:root[data-theme="light"] .photo__shade { background: #0f172a; mix-blend-mode: screen; }
+:root[data-theme="light"] .photo__scan { background: linear-gradient(180deg, transparent, rgba(8, 145, 178, .10), transparent); }
