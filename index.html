@@ -74,8 +74,8 @@
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track mono">
-        <span>Agentic AI</span><span>MCP</span><span>Function Calling</span><span>A2A</span><span>Azure</span><span>Kusto</span><span>Service Fabric</span><span>Java</span><span>Spring Boot</span><span>C#</span><span>C++17</span><span>gRPC</span><span>Kafka</span><span>Kubernetes</span><span>RAG</span><span>LangChain</span><span>Oracle Cloud</span><span>Distributed Systems</span>
-        <span>Agentic AI</span><span>MCP</span><span>Function Calling</span><span>A2A</span><span>Azure</span><span>Kusto</span><span>Service Fabric</span><span>Java</span><span>Spring Boot</span><span>C#</span><span>C++17</span><span>gRPC</span><span>Kafka</span><span>Kubernetes</span><span>RAG</span><span>LangChain</span><span>Oracle Cloud</span><span>Distributed Systems</span>
+        <span>Java</span><span>Spring Boot</span><span>Agentic AI</span><span>MCP</span><span>Function Calling</span><span>A2A</span><span>Azure</span><span>Kusto</span><span>Service Fabric</span><span>C++17</span><span>gRPC</span><span>Kafka</span><span>Kubernetes</span><span>RAG</span><span>LangChain</span><span>Oracle Cloud</span><span>Distributed Systems</span>
+        <span>Java</span><span>Spring Boot</span><span>Agentic AI</span><span>MCP</span><span>Function Calling</span><span>A2A</span><span>Azure</span><span>Kusto</span><span>Service Fabric</span><span>C++17</span><span>gRPC</span><span>Kafka</span><span>Kubernetes</span><span>RAG</span><span>LangChain</span><span>Oracle Cloud</span><span>Distributed Systems</span>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
         <h2 class="title reveal">Engineer for the layer where <span class="grad">models meet real systems</span>.</h2>
         <div class="about">
           <div class="about__text reveal">
-            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure Business Continuity and resiliency. I build C#/.NET backend services (event-driven pipelines, concurrent caches, shared domain models) and the AI on top of them: agents that reason over live telemetry and MCP servers that let LLMs write validation tests.</p>
+            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure Business Continuity and resiliency. I build backend services (event-driven pipelines, concurrent caches, shared domain models) and the AI on top of them: agents that reason over live telemetry and MCP servers that let LLMs write validation tests.</p>
             <p>Before that I spent three years at <strong>Oracle</strong>, where I led <strong>Autonomous Database Select AI</strong>: plain-language questions in, correct SQL out, at 200K+ queries a day.</p>
             <p>I like the unglamorous parts: deterministic tools under the LLM, honest tests, and systems code (threads, sockets, shared memory, RPC) that behaves under load. I studied Electronics &amp; Communication with a Computer Science minor at <strong>IIT Guwahati</strong>.</p>
           </div>
@@ -128,12 +128,12 @@
               </div>
               <div class="job__highlight job__highlight--backend">
                 <span class="tag mono">Backend · Azure Business Continuity</span>
-                <h4>Distributed resiliency services in C# / .NET</h4>
+                <h4>Distributed resiliency backend services</h4>
                 <ul>
                   <li><b>Concurrent LRU cache</b> (hash map plus linked list) in a high-volume, event-driven service, cutting repeat calls to a downstream microservice. Instrumented it in a scale environment, found that hits dominate and still update recency, and replaced double-checked locking with a single lock: simpler and correct on the hottest path.</li>
                   <li><b>Zone-resiliency detection</b> that classifies zone-pinned VMs with ZRS disks as zonally resilient. Led the design that keeps this state per goal and protected item in the Unified Protected Item model, since one VM can sit in several service groups.</li>
                   <li><b>Manifest-driven ingestion pipeline:</b> notifications are validated, routed to the right handler and mapped into a unified model, so partner teams onboard new data sources and resource types through configuration instead of central code.</li>
-                  <li>Shipped features across repositories, NuGet packages and release trains through integration and canary, with Kusto checks and BVTs prepared before each deployment.</li>
+                  <li>Shipped features across repositories, shared packages and release trains through integration and canary, with Kusto checks and BVTs prepared before each deployment.</li>
                 </ul>
               </div>
               <ul class="job__list">
@@ -141,7 +141,7 @@
                 <li>Built a <b>Model Context Protocol (MCP) server</b> with repo-scoped skill definitions that lets LLMs generate Basic Validation Tests and validation pipelines.</li>
                 <li>Developed <b>high-availability detection</b> for VMs, VMSS and multi-zone systems using Kusto and Azure Resource Graph queries.</li>
               </ul>
-              <div class="job__tags mono"><span>C#</span><span>.NET</span><span>Concurrency</span><span>Event-driven</span><span>Kusto / ADX</span><span>ARG</span><span>Service Fabric</span><span>OpenTelemetry</span><span>MCP</span><span>A2A</span></div>
+              <div class="job__tags mono"><span>Backend services</span><span>Concurrency</span><span>Event-driven</span><span>Kusto / ADX</span><span>ARG</span><span>Service Fabric</span><span>OpenTelemetry</span><span>MCP</span><span>A2A</span></div>
             </div>
           </li>
 
@@ -238,7 +238,7 @@
             <div class="card__top"><span class="badge b-cyan">Agentic AI</span><span class="card__yr mono">2026</span></div>
             <h3>Zonal Resiliency Cost Advisory</h3>
             <p>Agent feature that prices zone-resiliency upgrades for Azure resources using function-called tools over Resource Graph, Retail Prices and Azure Monitor.</p>
-            <div class="card__tags mono"><span>LLM agents</span><span>Function calling</span><span>A2A</span><span>C#</span></div>
+            <div class="card__tags mono"><span>LLM agents</span><span>Function calling</span><span>A2A</span><span>Azure</span></div>
             <div class="card__links"><span class="lnk off">Microsoft internal</span></div>
           </article>
           <article class="card reveal" data-cat="ai systems">
@@ -308,11 +308,11 @@
         <h2 class="title reveal">What I work with.</h2>
         <div class="skills">
           <div class="skill reveal"><h3><span class="mono">ai/</span>Agents &amp; LLMs</h3><p>LLMs · Agentic AI · MCP · Function Calling · A2A · RAG · LangChain · DAG orchestration</p></div>
-          <div class="skill reveal"><h3><span class="mono">lang/</span>Languages</h3><p>Java · C# · .NET · C++ · C · Python · TypeScript · PL/SQL</p></div>
+          <div class="skill reveal"><h3><span class="mono">lang/</span>Languages &amp; Frameworks</h3><p>Java · Spring Boot · Python · C++ · C · TypeScript · PL/SQL</p></div>
           <div class="skill reveal"><h3><span class="mono">cloud/</span>Cloud &amp; Infra</h3><p>Azure · Oracle Cloud (OCI) · AWS · Docker · Kubernetes · Service Fabric · CI/CD</p></div>
           <div class="skill reveal"><h3><span class="mono">sys/</span>Systems</h3><p>Distributed Systems · Event-driven Services · Microservices · gRPC · Kafka · Multithreading &amp; Concurrency · Caching · POSIX IPC</p></div>
           <div class="skill reveal"><h3><span class="mono">data/</span>Data &amp; Observability</h3><p>Kusto (KQL) · Azure Data Explorer · Azure Resource Graph · Azure Monitor · OpenTelemetry · MongoDB · NoSQL · Oracle DB</p></div>
-          <div class="skill reveal"><h3><span class="mono">web/</span>Web</h3><p>Spring Boot · Flask · Angular · React · jQuery · NGINX · RabbitMQ</p></div>
+          <div class="skill reveal"><h3><span class="mono">web/</span>Web</h3><p>Flask · Angular · React · jQuery · NGINX · RabbitMQ</p></div>
         </div>
       </div>
     </section>

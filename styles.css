@@ -313,3 +313,7 @@ img { max-width: 100%; display: block; }
   .reveal { opacity: 1; transform: none; }
   .hero__name .word { transform: none; }
 }
+
+/* hide the native scrollbar; the top progress bar shows position */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
