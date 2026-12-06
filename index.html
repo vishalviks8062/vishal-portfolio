@@ -86,7 +86,7 @@
         <h2 class="title reveal">Engineer for the layer where <span class="grad">models meet real systems</span>.</h2>
         <div class="about">
           <div class="about__text reveal">
-            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure reliability. I build AI agents that reason over live telemetry, MCP servers that let LLMs write validation tests, and the detection logic that tells teams how resilient their compute really is.</p>
+            <p>I'm a Software Engineer II at <strong>Microsoft</strong>, working on Azure Business Continuity and resiliency. I build C#/.NET backend services (event-driven pipelines, concurrent caches, shared domain models) and the AI on top of them: agents that reason over live telemetry and MCP servers that let LLMs write validation tests.</p>
             <p>Before that I spent three years at <strong>Oracle</strong>, where I led <strong>Autonomous Database Select AI</strong>: plain-language questions in, correct SQL out, at 200K+ queries a day.</p>
             <p>I like the unglamorous parts: deterministic tools under the LLM, honest tests, and systems code (threads, sockets, shared memory, RPC) that behaves under load. I studied Electronics &amp; Communication with a Computer Science minor at <strong>IIT Guwahati</strong>.</p>
           </div>
@@ -123,24 +123,25 @@
                   <li>Built a cost advisory feature for the Resiliency Hub AI agent that estimates what it costs to make Azure resources, apps and Service Groups zone resilient, and flags upgrades that cost nothing extra.</li>
                   <li>Exposed deterministic cost tools to the LLM via function calling (Azure Resource Graph, Retail Prices API, Azure Monitor with OBO auth), so prices and math come from code, not the model.</li>
                   <li>Fixed dispatcher-agent intent routing so application cost questions reach the resiliency agent instead of usage-plan billing, and validated the full flow in the portal over A2A.</li>
+                  <li>Built the pricing and usage clients behind the tools: Retail Prices with filtering, pagination, response caching and bounded retries, and Azure Monitor with OBO tokens. Traced a silent "no data" fallback to an unescaped <code>+</code> in the timespan query and fixed it.</li>
                 </ul>
               </div>
               <div class="job__highlight job__highlight--backend">
-                <span class="tag mono">Backend · Azure services</span>
-                <h4>Pricing, usage and data services behind the agent</h4>
+                <span class="tag mono">Backend · Azure Business Continuity</span>
+                <h4>Distributed resiliency services in C# / .NET</h4>
                 <ul>
-                  <li>Built the Azure Retail Prices client with product and meter filtering, pagination, <b>response caching</b> and bounded retries, plus an Azure Monitor metrics client using OBO tokens.</li>
-                  <li>Designed typed models for estimates, cost deltas and calculation steps, so every result carries its sources, assumptions and exclusions.</li>
-                  <li>Traced a silent "no usage data" fallback to an unescaped <code>+</code> in the Monitor timespan query, fixed the encoding, and added request-level regression tests.</li>
-                  <li>Added an Azure Resource Graph fallback for Service Group membership, and ran the service on a local Service Fabric cluster with scripted rebuild and redeploy.</li>
+                  <li><b>Concurrent LRU cache</b> (hash map plus linked list) in a high-volume, event-driven service, cutting repeat calls to a downstream microservice. Instrumented it in a scale environment, found that hits dominate and still update recency, and replaced double-checked locking with a single lock: simpler and correct on the hottest path.</li>
+                  <li><b>Zone-resiliency detection</b> that classifies zone-pinned VMs with ZRS disks as zonally resilient. Led the design that keeps this state per goal and protected item in the Unified Protected Item model, since one VM can sit in several service groups.</li>
+                  <li><b>Manifest-driven ingestion pipeline:</b> notifications are validated, routed to the right handler and mapped into a unified model, so partner teams onboard new data sources and resource types through configuration instead of central code.</li>
+                  <li>Shipped features across repositories, NuGet packages and release trains through integration and canary, with Kusto checks and BVTs prepared before each deployment.</li>
                 </ul>
               </div>
               <ul class="job__list">
-                <li>Own an <b>AI-powered Root Cause Analysis platform</b> pairing LLM reasoning with Kusto queries, helping SREs debug large-scale Azure failures during live incidents.</li>
+                <li>Building an <b>AI-powered Root Cause Analysis platform</b>: a shared backend that runs real Kusto diagnostics through parallel sub-agents with identity-aware tool execution and MCP, served over CLI, web and terminal streaming, with config-driven service onboarding and OpenTelemetry tracing of tools, tokens and cost.</li>
                 <li>Built a <b>Model Context Protocol (MCP) server</b> with repo-scoped skill definitions that lets LLMs generate Basic Validation Tests and validation pipelines.</li>
-                <li>Developed <b>zone-resiliency and high-availability detection</b> for VMs, VMSS and multi-zone systems using Kusto and ARG queries.</li>
+                <li>Developed <b>high-availability detection</b> for VMs, VMSS and multi-zone systems using Kusto and Azure Resource Graph queries.</li>
               </ul>
-              <div class="job__tags mono"><span>C#</span><span>.NET</span><span>Kusto</span><span>ARG</span><span>Service Fabric</span><span>MCP</span><span>A2A</span></div>
+              <div class="job__tags mono"><span>C#</span><span>.NET</span><span>Concurrency</span><span>Event-driven</span><span>Kusto / ADX</span><span>ARG</span><span>Service Fabric</span><span>OpenTelemetry</span><span>MCP</span><span>A2A</span></div>
             </div>
           </li>
 
@@ -240,6 +241,13 @@
             <div class="card__tags mono"><span>LLM agents</span><span>Function calling</span><span>A2A</span><span>C#</span></div>
             <div class="card__links"><span class="lnk off">Microsoft internal</span></div>
           </article>
+          <article class="card reveal" data-cat="ai systems">
+            <div class="card__top"><span class="badge b-cyan">Operational AI</span><span class="card__yr mono">2026</span></div>
+            <h3>AI Root Cause Analysis Platform</h3>
+            <p>Agents that run real Kusto diagnostics in parallel and show their evidence, served over CLI, web and terminal, with OpenTelemetry tracing of tools, tokens and cost.</p>
+            <div class="card__tags mono"><span>Sub-agents</span><span>MCP</span><span>Kusto</span><span>OpenTelemetry</span></div>
+            <div class="card__links"><span class="lnk off">Microsoft internal</span></div>
+          </article>
           <article class="card reveal" data-cat="ai">
             <div class="card__top"><span class="badge b-amber">Enterprise</span><span class="card__yr mono">2024–25</span></div>
             <h3>Autonomous Database Select AI</h3>
@@ -302,8 +310,8 @@
           <div class="skill reveal"><h3><span class="mono">ai/</span>Agents &amp; LLMs</h3><p>LLMs · Agentic AI · MCP · Function Calling · A2A · RAG · LangChain · DAG orchestration</p></div>
           <div class="skill reveal"><h3><span class="mono">lang/</span>Languages</h3><p>Java · C# · .NET · C++ · C · Python · TypeScript · PL/SQL</p></div>
           <div class="skill reveal"><h3><span class="mono">cloud/</span>Cloud &amp; Infra</h3><p>Azure · Oracle Cloud (OCI) · AWS · Docker · Kubernetes · Service Fabric · CI/CD</p></div>
-          <div class="skill reveal"><h3><span class="mono">sys/</span>Systems</h3><p>Distributed Systems · Microservices · gRPC · Kafka · Multithreading &amp; Concurrency · POSIX IPC · Networking</p></div>
-          <div class="skill reveal"><h3><span class="mono">data/</span>Data &amp; Observability</h3><p>Kusto (KQL) · Azure Data Explorer · Azure Resource Graph · Azure Monitor · MongoDB · NoSQL · Oracle DB</p></div>
+          <div class="skill reveal"><h3><span class="mono">sys/</span>Systems</h3><p>Distributed Systems · Event-driven Services · Microservices · gRPC · Kafka · Multithreading &amp; Concurrency · Caching · POSIX IPC</p></div>
+          <div class="skill reveal"><h3><span class="mono">data/</span>Data &amp; Observability</h3><p>Kusto (KQL) · Azure Data Explorer · Azure Resource Graph · Azure Monitor · OpenTelemetry · MongoDB · NoSQL · Oracle DB</p></div>
           <div class="skill reveal"><h3><span class="mono">web/</span>Web</h3><p>Spring Boot · Flask · Angular · React · jQuery · NGINX · RabbitMQ</p></div>
         </div>
       </div>
