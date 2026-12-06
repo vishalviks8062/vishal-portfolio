@@ -171,6 +171,10 @@ img { max-width: 100%; display: block; }
 .job__highlight--backend { background: linear-gradient(135deg, rgba(167, 139, 250, .09), rgba(52, 211, 153, .05)) !important; border-color: rgba(167, 139, 250, .3) !important; }
 .job__highlight--backend .tag { color: var(--violet); }
 .job .job__highlight--backend li::before { color: var(--violet); }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 16px; font-size: 12px; }
+.flow span { padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); color: #c3cad8; white-space: nowrap; }
+.flow i { font-style: normal; color: var(--violet); }
+.flow .flow__out { color: var(--green); border-color: rgba(52, 211, 153, .4); background: rgba(52, 211, 153, .08); }
 .job li code { font-family: var(--mono); font-size: .9em; color: var(--amber); background: rgba(251, 191, 36, .08); padding: 1px 5px; border-radius: 4px; }
 .job__highlight { margin: 4px 0 18px; padding: 20px 22px; border-radius: 14px; background: linear-gradient(135deg, rgba(34, 211, 238, .08), rgba(167, 139, 250, .06)); border: 1px solid rgba(34, 211, 238, .25); }
 .job__highlight h4 { margin: 10px 0 10px; font-size: 18px; }
