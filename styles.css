@@ -172,6 +172,10 @@ img { max-width: 100%; display: block; }
 .logo.ms i { display: block; } .logo.ms i:nth-child(1) { background: #f25022; } .logo.ms i:nth-child(2) { background: #7fba00; } .logo.ms i:nth-child(3) { background: #00a4ef; } .logo.ms i:nth-child(4) { background: #ffb900; }
 .logo.oracle { border: 3px solid #f87171; border-radius: 9px; height: 14px; width: 22px; }
 .logo.intern { background: var(--violet); border-radius: 50%; }
+.job__highlight--backend { background: linear-gradient(135deg, rgba(167, 139, 250, .09), rgba(52, 211, 153, .05)) !important; border-color: rgba(167, 139, 250, .3) !important; }
+.job__highlight--backend .tag { color: var(--violet); }
+.job .job__highlight--backend li::before { color: var(--violet); }
+.job li code { font-family: var(--mono); font-size: .9em; color: var(--amber); background: rgba(251, 191, 36, .08); padding: 1px 5px; border-radius: 4px; }
 .job__highlight { margin: 4px 0 18px; padding: 20px 22px; border-radius: 14px; background: linear-gradient(135deg, rgba(34, 211, 238, .08), rgba(167, 139, 250, .06)); border: 1px solid rgba(34, 211, 238, .25); }
 .job__highlight h4 { margin: 10px 0 10px; font-size: 18px; }
 .tag { font-size: 11.5px; color: var(--cyan); letter-spacing: .06em; text-transform: uppercase; }
