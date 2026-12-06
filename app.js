@@ -5,6 +5,25 @@
 
   $('#year').textContent = new Date().getFullYear();
 
+  /* ---------- theme toggle (dark default, choice remembered) ---------- */
+  const root = document.documentElement;
+  const isLight = () => root.getAttribute('data-theme') === 'light';
+  const themeBtn = $('#themeBtn'), themeMeta = $('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const light = isLight();
+    themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    themeBtn.setAttribute('aria-pressed', String(light));
+    if (themeMeta) themeMeta.setAttribute('content', light ? '#f5f7fb' : '#05070d');
+  };
+  themeBtn.addEventListener('click', () => {
+    if (isLight()) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'light');
+    try { localStorage.setItem('theme', isLight() ? 'light' : 'dark'); } catch (e) {}
+    syncTheme();
+    if (typeof redrawMesh === 'function') redrawMesh();
+  });
+  syncTheme();
+  let redrawMesh;
+
   /* ---------- nav: scrolled state, mobile menu, active link, progress ---------- */
   const nav = $('#nav'), toggle = $('#navToggle'), links = $('#navLinks'), bar = $('#progress');
   toggle.addEventListener('click', () => {
@@ -72,7 +91,11 @@
   /* ---------- distributed-network canvas ---------- */
   const cv = $('#mesh'), ctx = cv.getContext('2d');
   let W, H, DPR, nodes = [], packets = [], mouse = { x: -999, y: -999 }, running = true;
-  const COLORS = ['34,211,238', '167,139,250', '244,114,182'];
+  const PALETTE = {
+    dark: { c: ['34,211,238', '167,139,250', '244,114,182'], line: .22, packet: 'rgba(255,255,255,.9)' },
+    light: { c: ['8,145,178', '124,58,237', '219,39,119'], line: .3, packet: 'rgba(15,23,42,.75)' },
+  };
+  const pal = () => PALETTE[isLight() ? 'light' : 'dark'];
   const resize = () => {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
@@ -81,13 +104,14 @@
     nodes = Array.from({ length: n }, () => ({
       x: Math.random() * W, y: Math.random() * H,
       vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
-      r: Math.random() * 1.6 + .8, c: COLORS[(Math.random() * 3) | 0], hub: Math.random() < .12
+      r: Math.random() * 1.6 + .8, ci: (Math.random() * 3) | 0, hub: Math.random() < .12
     }));
     packets = [];
   };
   const LINK = 150;
   const frame = () => {
     if (!running) return;
+    const P = pal();
     ctx.clearRect(0, 0, W, H);
     for (const p of nodes) {
       p.x += p.vx; p.y += p.vy;
@@ -101,7 +125,7 @@
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < LINK) {
-          ctx.strokeStyle = `rgba(${a.c},${(1 - d / LINK) * .22})`;
+          ctx.strokeStyle = `rgba(${P.c[a.ci]},${(1 - d / LINK) * P.line})`;
           ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           if (packets.length < 26 && Math.random() < .0009) packets.push({ a, b, t: 0, s: .008 + Math.random() * .012 });
         }
@@ -110,14 +134,14 @@
     packets = packets.filter(k => {
       k.t += k.s; if (k.t >= 1) return false;
       const x = k.a.x + (k.b.x - k.a.x) * k.t, y = k.a.y + (k.b.y - k.a.y) * k.t;
-      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.shadowColor = `rgb(${k.a.c})`; ctx.shadowBlur = 10;
+      ctx.fillStyle = P.packet; ctx.shadowColor = `rgb(${P.c[k.a.ci]})`; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
       return true;
     });
     for (const p of nodes) {
-      ctx.fillStyle = `rgba(${p.c},${p.hub ? .95 : .6})`;
+      ctx.fillStyle = `rgba(${P.c[p.ci]},${p.hub ? .95 : .6})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.hub ? p.r + 1.6 : p.r, 0, Math.PI * 2); ctx.fill();
-      if (p.hub) { ctx.strokeStyle = `rgba(${p.c},.25)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 6, 0, Math.PI * 2); ctx.stroke(); }
+      if (p.hub) { ctx.strokeStyle = `rgba(${P.c[p.ci]},.25)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 6, 0, Math.PI * 2); ctx.stroke(); }
     }
     requestAnimationFrame(frame);
   };
@@ -125,6 +149,7 @@
   window.addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
   cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   cv.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+  redrawMesh = () => { if (!running) { running = true; frame(); running = false; } };
   if (reduce) { running = false; requestAnimationFrame(() => { running = true; frame(); running = false; }); }
   else {
     new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting && !document.hidden; if (running && !was) frame(); }).observe(cv);
