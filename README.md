@@ -1,27 +1,28 @@
-# VishalPortfolio
+# vishal-portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+Personal site of **Vishal Kumar Gupta**, Software Engineer II at Microsoft.
 
-## Development server
+Live: https://vishalviks8062.github.io/vishal-portfolio/
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Stack
 
-## Code scaffolding
+Plain HTML, CSS and JavaScript. No framework and no build step.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `index.html`: all content
+- `styles.css`: theme, layout and animations
+- `app.js`: network canvas, typing effect, agent-trace replay, project filters and scroll effects
+- `assets/`: photo and résumé PDF
 
-## Build
+## Run locally
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+python3 -m http.server 8000
+```
 
-## Running unit tests
+Then open http://localhost:8000.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Deploy
 
-## Running end-to-end tests
+GitHub Pages serves the `gh-pages` branch. Push the same files there to publish.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The previous Angular version of this site is on the `legacy-angular` branch.
