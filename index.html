@@ -10,10 +10,11 @@
   <meta property="og:image" content="assets/Vishal.jpg" />
   <meta name="theme-color" content="#05070d" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='30' font-weight='700' fill='%2322d3ee'%3EVG%3C/text%3E%3C/svg%3E" />
+  <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=202612062052" />
+  <link rel="stylesheet" href="styles.css?v=202612062055" />
 </head>
 <body>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
@@ -31,6 +32,10 @@
       <a href="#education">Education</a>
       <a class="nav__cta" href="#contact">Contact</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+    </button>
   </header>
 
   <main id="top">
@@ -402,6 +407,6 @@
   </footer>
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=202612062052" defer></script>
+  <script src="app.js?v=202612062055" defer></script>
 </body>
 </html>
