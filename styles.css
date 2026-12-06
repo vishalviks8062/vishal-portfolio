@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bg: #05070d;
   --bg2: #0a0e18;
   --panel: rgba(255, 255, 255, 0.035);
@@ -327,7 +328,7 @@ img { max-width: 100%; display: block; }
 }
 
 /* hide the native scrollbar; the top progress bar shows position */
-html { scrollbar-width: none; -ms-overflow-style: none; }
+html, body { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
 
 /* MCP highlight + featured stat */
@@ -389,3 +390,9 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
   .nav__toggle { order: 3; }
   .nav__links { order: 4; margin-left: 0; }
 }
+
+/* photo in light theme: pastel duotone, indigo ink instead of black */
+:root[data-theme="light"] .photo { background: #eef2ff; }
+:root[data-theme="light"] .photo__shade { background: #3b2f8f; mix-blend-mode: screen; }
+:root[data-theme="light"] .photo::after { background: linear-gradient(160deg, #a5f3fc 0%, #c4b5fd 55%, #fbcfe8 100%); }
+:root[data-theme="light"] .photo__scan { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .35), transparent); }
